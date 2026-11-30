@@ -27,3 +27,14 @@ test('rejects unknown postal codes', () => {
 test('rejects parcels over 30 kg', () => {
   assert.throws(() => quote({ postalCode: 'B3H 1A1', weightKg: 31 }), /freight/);
 });
+
+test('express costs 1.6x and fuel applies to the express subtotal', () => {
+  const q = quote({ postalCode: 'B3H 1A1', weightKg: 1, service: 'express' });
+  assert.strictEqual(q.subtotalCents, 1438);
+  assert.strictEqual(q.fuelCents, 122);
+  assert.strictEqual(q.totalCents, 1560);
+});
+
+test('rejects unknown service levels', () => {
+  assert.throws(() => quote({ postalCode: 'B3H 1A1', weightKg: 1, service: 'overnight' }), /Unknown service/);
+});
