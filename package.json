@@ -1,6 +1,6 @@
 {
   "name": "parcelpoint-rates",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Shipping rate calculator for Parcelpoint, a fictional regional courier.",
   "main": "src/index.js",
   "type": "commonjs",
