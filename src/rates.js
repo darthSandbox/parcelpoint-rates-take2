@@ -18,7 +18,7 @@ function quote({ postalCode, weightKg, service = 'standard' }) {
   const billableKg = Math.max(0, Math.ceil(weightKg) - FREE_KG);
   const base = zone.baseCents + billableKg * PER_KG_CENTS;
   const subtotal = service === 'express' ? roundCents(base * EXPRESS_MULTIPLIER) : base;
-  const fuel = roundCents(base * FUEL_SURCHARGE);
+  const fuel = roundCents(subtotal * FUEL_SURCHARGE);
   return {
     zone: zone.id,
     service,
